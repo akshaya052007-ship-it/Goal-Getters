@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood-Based Music Recommender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+    }
+    select, button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    button {
+      background: #333;
+      color: white;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .gif {
+      margin-top: 20px;
+      width: 250px;
+      border-radius: 15px;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #0077cc;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎶 Mood-Based Music Recommender 🎶</h1>
+  <p>Select your mood and get the perfect playlist!</p>
+
+  <select id="mood">
+    <option value="happy">😊 Happy</option>
+    <option value="sad">😢 Sad</option>
+    <option value="chill">😎 Chill</option>
+    <option value="focus">🎯 Focus</option>
+    <option value="hackathon">💻 Hackathon Mood</option>
+  </select>
+  <br>
+  <button onclick="recommend()">Get Playlist</button>
+
+  <div class="result" id="result"></div>
+  <img id="moodGif" class="gif" src="" alt="">
+
+  <script>
+    function recommend() {
+      const mood = document.getElementById("mood").value;
+      let message = "";
+      let link = "";
+      let gif = "";
+
+      if (mood === "happy") {
+        message = "Dance like your code compiled first try! 🎉";
+        link = "https://www.youtube.com/watch?v=6sDSZwH2EpM&list=PLPDcFitil0KybETGScwmqpRhUeq9G2CMw";
+        gif = "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif";
+      } else if (mood === "sad") {
+        message = "Breakup recovery playlist incoming 💔🎶";
+        link = "https://www.youtube.com/watch?v=C92K4U0ahJw&list=PL7FwPiNtqcAsV5qIJ-JHXH3ftksx5MyIQ";
+        gif = "https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif";
+      } else if (mood === "chill") {
+        message = "Lo-fi beats to relax and debug 🐞";
+        link = "https://www.youtube.com/watch?v=TKeU1bLlAcc&list=PL_DaWb6RFQc39EDKQ-P3iEtg7osX8jfb-";
+        gif = "https://media.giphy.com/media/3o7TKsQ7zY5Z8n1i5e/giphy.gif";
+      } else if (mood === "focus") {
+        message = "Focus mode ON – crush those bugs 🚀";
+        link = "https://www.youtube.com/watch?v=tkql_yvuSK0&list=PLvx1Z92uzO9PhwqcXbMml-14j-ALCkXVY";
+        gif = "https://media.giphy.com/media/26xBukh2QBLxRHI3i/giphy.gif";
+      } else if (mood === "hackathon") {
+        message = "Survive the hackathon grind ⚡ – Debugging beats here!";
+        link = "https://www.youtube.com/watch?v=M5QY2_8704o"; // lo-fi 24/7 stream
+        gif = "https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif";
+      }
+
+      document.getElementById("result").innerHTML = message + "<br><a href='" + link + "' target='_blank'>🎵 Open Playlist</a>";
+      document.getElementById("moodGif").src = gif;
+    }
+  </script>
+
+</body>
+</html>
